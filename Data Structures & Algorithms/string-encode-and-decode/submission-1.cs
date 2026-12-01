@@ -1,0 +1,23 @@
+public class Solution {
+
+    public string Encode(IList<string> strs) {
+        StringBuilder sb = new();
+        foreach(string s in strs){
+            sb.Append(s.Length).Append("#").Append(s);
+        }
+        return sb.ToString();
+    }
+
+    public List<string> Decode(string s) {
+        List<string> res = new();
+        int i =0;
+        while(i< s.Length){
+            int j =i;
+            while(s[j]!= '#') j++;
+            int strLen = int.Parse(s.Substring(i, j-i));
+            res.Add(s.Substring(j+1, strLen));
+            i= j+1+strLen;
+        }
+        return res;
+   }
+}
